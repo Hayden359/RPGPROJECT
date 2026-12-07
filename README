@@ -1,0 +1,16 @@
+RPG GAME
+
+GOALS:
+
+1.	4 on 4 RPG combat, click and skill select based
+2.	Each game has map/background, game difficulty, timer limit,  and music option, with waves as a subset with options such as enemy slots, enemy powerups, and any dialogue lines
+3.	AI with varying difficulty levels that run off of risk/reward calculating based scoring
+4.	Raid mode, where you fight progressively tougher waves of enemies until you lose, there's a scoreboard to track who has the highest scores
+5.	Story mode (basis for now), each story has a dictonary including ID, stored game settings, available character choices with a limit (just a limit if any character is choosable) a cutscene ID to play before and/or after that progress data aligns with, and characters listed that get unlocked after the story. progress is saved and updated in the files.
+6.	“Custom game” mode where you can choose your game settings
+7.	“Extreme mode”, where the game hooks up to Ollama, the scenarios are randomized but the opponent is controlled by online AI as you play and it evaluates the current situation and takes it’s turns based off of it’s own strategy instead of an offline cost based system
+8.	Cutscenes that you click through to progress, they have image IDs hooked to them for character dialogue, they each have unique IDs that the story mode parts are tied to, they jump back to their linked story after, then subsequently continue to the next story card if the story mode signaled that it was a 
+9.	A secret admin program I can activate with authorization in cheat codes, (I enter the cheat code, then it askes for my username/password) it allows me to directly add levels, story cards and cutscenes to the game’s backend through user friendly guidance instead of having to interface with the code directly, the final version will ask for a extra allowance from the backend where I have to accept or reject the request myself.
+
+
+Current features:
