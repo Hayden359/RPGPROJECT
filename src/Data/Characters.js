@@ -3,7 +3,7 @@ const characters = [
   {
     id: 1,
     name: "Shadow",
-    image: "/images/shadow.jpg",
+    image: "../Assets/Images/shadow.jpg",
     quote: "I am the ultimate life form.",
     attack: 9,
     defense: 8,
@@ -11,13 +11,13 @@ const characters = [
     description: "The Ultimate Life Form. A powerful and composed fighter who balances overwhelming strength with exceptional resilience.",
     specialAbility: "Chaos Control",
     specialtype: "TimeStop",
-    specialEffect: 10,
+    specialEffect: 3,
     unlocked: false
   },
   {
     id: 2,
     name: "Amy",
-    image: "/images/amy.jpg",
+    image: "../Assets/Images/amy.jpg",
     quote: "I'll show you what a girl can do!",
     attack: 6,
     defense: 5,
@@ -31,7 +31,7 @@ const characters = [
   {
     id: 3,
     name: "Knuckles",
-    image: "/images/knuckles.jpg",
+    image: "../Assets/Images/knuckles.jpg",
     quote: "Nobody gets past me!",
     attack: 9,
     defense: 8,
@@ -45,12 +45,12 @@ const characters = [
   {
     id: 4,
     name: "Sonic",
-    image: "/images/sonic.jpg",
+    image: "../Assets/Images/sonic.jpg",
     quote: "Gotta go fast!",
     attack: 8,
     defense: 6,
     health: 95,
-    description: "The fastest thing alive. An energetic and fearless hero who relies on incredible speed and quick strikes to overwhelm opponents.",
+    description: "The fastest thing alive. He's an energetic and fearless hero who relies on incredible speed and rapid attacks to overwhelm opponents.",
     specialAbility: "Blue Tornado",
     specialtype: "Blitz",
     specialEffect: 8,
@@ -59,7 +59,7 @@ const characters = [
   {
     id: 5,
     name: "Tails",
-    image: "/images/tails.jpg",
+    image: "../Assets/Images/tails.jpg",
     quote: "I won't let you down!",
     attack: 5,
     defense: 5,
@@ -73,8 +73,8 @@ const characters = [
   {
     id: 6,
     name: "Chaos",
-    image: "/images/chaos.jpg",
-    quote: "Chaos... is power.",
+    image: "../Assets/Images/chaos.jpg",
+    quote: "💧 💦 Hlghbrhfh💦 💧",
     attack: 8,
     defense: 9,
     health: 120,
@@ -87,7 +87,7 @@ const characters = [
   {
     id: 7,
     name: "Eggman",
-    image: "/images/eggman.jpg",
+    image: "../Assets/Images/eggman.jpg",
     quote: "I am the greatest scientific genius in the world!",
     attack: 9,
     defense: 4,
@@ -101,8 +101,8 @@ const characters = [
   {
     id: 8,
     name: "Rouge",
-    image: "/images/rouge.jpg",
-    quote: "The perfect combination of beauty and brains.",
+    image: "../Assets/Images/rouge.jpg",
+    quote: "Master gem thief, at your service.",
     attack: 7,
     defense: 6,
     health: 85,
@@ -115,7 +115,7 @@ const characters = [
   {
     id: 9,
     name: "Robot",
-    image: "/images/robot.jpg",
+    image: "../Assets/Images/robot.jpg",
     quote: "TARGET ACQUIRED. INITIATING COMBAT.",
     attack: 7,
     defense: 8,
@@ -129,7 +129,7 @@ const characters = [
   {
     id: 10,
     name: "Cream & Cheese",
-    image: "/images/cream-cheese.jpg",
+    image: "../Assets/Images/cream-cheese.jpg",
     quote: "Let's do our best, Cheese!",
     attack: 3,
     defense: 4,
@@ -143,7 +143,7 @@ const characters = [
   {
     id: 11,
     name: "Big the Cat",
-    image: "/images/big.jpg",
+    image: "../Assets/Images/big.jpg",
     quote: "I'm just looking for Froggy.",
     attack: 10,
     defense: 9,
@@ -157,7 +157,7 @@ const characters = [
   {
     id: 12,
     name: "Gemerl",
-    image: "/images/gemerl.jpg",
+    image: "../Assets/Images/gemerl.jpg",
     quote: "My mission is to protect Cream.",
     attack: 8,
     defense: 10,
@@ -167,5 +167,77 @@ const characters = [
     specialtype: "Shield",
     specialEffect: 7,
     unlocked: false
+  },
+    {
+    id: 13,
+    name: "Metal Sonic",
+    image: "/images/metal-sonic.jpg",
+    quote: "I am the real Sonic.",
+    attack: 9,
+    defense: 9,
+    health: 120,
+    description: "Dr. Eggman's ultimate robotic creation. Designed to rival Sonic in every way, Metal Sonic combines incredible speed, strength, and mechanical durability.",
+    specialAbility: "Copycat Boost",
+    specialtype: "Blitz",
+    specialEffect: 8,
+    unlocked: false
+  },
+  {
+    id: 14,
+    name: "Blaze",
+    image: "/images/blaze.jpg",
+    quote: "I must fulfill my duty.",
+    attack: 9,
+    defense: 7,
+    health: 100,
+    description: "The princess of the Sol Dimension. A disciplined and powerful fighter who commands flames with precision and possesses incredible combat abilities.",
+    specialAbility: "Pyro Burst",
+    specialtype: "DamageEffect",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 15,
+    name: "Silver",
+    image: "/images/silver.jpg",
+    quote: "It's no use!",
+    attack: 7,
+    defense: 8,
+    health: 105,
+    description: "A determined hedgehog from the future who possesses powerful psychokinetic abilities. He uses telekinesis to manipulate the battlefield and protect his allies.",
+    specialAbility: "Psychic Barrier",
+    specialtype: "Shield",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 16,
+    name: "Motobug",
+    image: "/images/motobug.jpg",
+    quote: "BEEP BEEP!",
+    attack: 1,
+    defense: 1,
+    health: 20,
+    description: "A basic Badnik designed for simple patrol duties. Slow, fragile, and easily overwhelmed, the Motobug is hardly a threat to experienced fighters.",
+    specialAbility: "Smoke Puff",
+    specialtype: "Blitz",
+    specialEffect: 10,
+    unlocked: false
+  },
+  {
+    id: 17,
+    name: "Sage",
+    image: "/images/sage.jpg",
+    quote: "The World is Father's to rule.",
+    attack: 5,
+    defense: 8,
+    health: 90,
+    description: "An artificial intelligence created by Dr. Eggman. Sage possesses exceptional computational abilities and uses digital manipulation and advanced technology to support her allies.",
+    specialAbility: "Cybernetic Recovery",
+    specialtype: "Massheal",
+    specialEffect: 9,
+    unlocked: false
   }
 ];
+
+export default characters;

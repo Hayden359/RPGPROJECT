@@ -17,7 +17,7 @@ function App() {
 
   // Teams
   const [selectedTeam, setSelectedTeam] = useState([]);
-  const [enemyTeam, setEnemyTeam] = useState([]);
+  const [enemyTeam] = useState([]);
 
   // Battle Settings
   const [difficulty, setDifficulty] = useState("normal");
@@ -39,8 +39,8 @@ function App() {
 
       {/* Development Debug Area */}
       <div>
-        <p>Game Sta*e: {gameState}</p>
-        <p>Game*Mode: {gameMode || "None"}</p>
+        <p>Game State: {gameState}</p>
+        <p>Game Mode: {gameMode || "None"}</p>
         <p>Difficulty: {difficulty}</p>
         <p>Selected Team Size: {selectedTeam.length}</p>
         <p>Enemy Team Size: {enemyTeam.length}</p>
@@ -51,6 +51,20 @@ function App() {
       <Routes>
         <Route
           path="/"
+          element={
+            <Home />
+          }
+        />
+
+        <Route
+          path="/home"
+          element={
+            <Home />
+          }
+        />
+
+        <Route
+          path="/game-select"
           element={
             <GameSelect
               gameMode={gameMode}
