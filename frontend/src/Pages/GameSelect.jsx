@@ -31,11 +31,27 @@ function GameSelect({ gameMode, setGameMode, difficulty, setDifficulty }) {
         </select>
       </label>
 
+<button
+  aria-label="Start Game"
+  class="px-8 py-2 text-white font-bold text-lg rounded-full shadow-lg transition-transform transform bg-transparent border-2 border-white hover:scale-105 hover:border-green-600 hover:shadow-green-500/50 hover:shadow-2xl focus:outline-none"
+  id="startButton"
+  // the button will send the player to the team builder page with the selected game mode and difficulty
+  onClick={() => {
+    if (gameMode && difficulty) {
+      window.location.href = `/team-builder?mode=${gameMode}&difficulty=${difficulty}`;
+    } else {
+      alert("Please select a game mode and difficulty before starting.");
+    }
+  }}
+>
+  Start Game
+</button>
       {gameMode && (
         <p className="selection-summary">
           {gameMode} mode — {difficulty} difficulty
         </p>
-      )}
+      )
+      }
     </main>
   );
 }

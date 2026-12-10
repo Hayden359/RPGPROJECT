@@ -3,7 +3,7 @@ const characters = [
   {
     id: 1,
     name: "Shadow",
-    image: "../Assets/Images/shadow.jpg",
+    image: "/api/images/shadow.png",
     quote: "I am the ultimate life form.",
     attack: 9,
     defense: 8,
@@ -17,7 +17,7 @@ const characters = [
   {
     id: 2,
     name: "Amy",
-    image: "../Assets/Images/amy.jpg",
+    image: "/api/images/amy.png",
     quote: "I'll show you what a girl can do!",
     attack: 6,
     defense: 5,
@@ -31,13 +31,13 @@ const characters = [
   {
     id: 3,
     name: "Knuckles",
-    image: "../Assets/Images/knuckles.jpg",
+    image: "/api/images/knuckles.png",
     quote: "Nobody gets past me!",
     attack: 9,
     defense: 8,
     health: 110,
     description: "The guardian of the Master Emerald. A powerful brawler with tremendous strength and impressive defensive capabilities.",
-    specialAbility: "Maximum Knuckles",
+    specialAbility: "Flames of Devastation",
     specialtype: "DamageEffect",
     specialEffect: 7,
     unlocked: false
@@ -45,7 +45,7 @@ const characters = [
   {
     id: 4,
     name: "Sonic",
-    image: "../Assets/Images/sonic.jpg",
+    image: "/api/images/sonic.png",
     quote: "Gotta go fast!",
     attack: 8,
     defense: 6,
@@ -59,7 +59,7 @@ const characters = [
   {
     id: 5,
     name: "Tails",
-    image: "../Assets/Images/tails.jpg",
+    image: "/api/images/tails.png",
     quote: "I won't let you down!",
     attack: 5,
     defense: 5,
@@ -73,7 +73,7 @@ const characters = [
   {
     id: 6,
     name: "Chaos",
-    image: "../Assets/Images/chaos.jpg",
+    image: "/api/images/chaos.png",
     quote: "💧 💦 Hlghbrhfh💦 💧",
     attack: 8,
     defense: 9,
@@ -87,7 +87,7 @@ const characters = [
   {
     id: 7,
     name: "Eggman",
-    image: "../Assets/Images/eggman.jpg",
+    image: "/api/images/eggman.png",
     quote: "I am the greatest scientific genius in the world!",
     attack: 9,
     defense: 4,
@@ -101,7 +101,7 @@ const characters = [
   {
     id: 8,
     name: "Rouge",
-    image: "../Assets/Images/rouge.jpg",
+    image: "/api/images/rouge.png",
     quote: "Master gem thief, at your service.",
     attack: 7,
     defense: 6,
@@ -115,7 +115,7 @@ const characters = [
   {
     id: 9,
     name: "Robot",
-    image: "../Assets/Images/robot.jpg",
+    image: "/api/images/robot.png",
     quote: "TARGET ACQUIRED. INITIATING COMBAT.",
     attack: 7,
     defense: 8,
@@ -129,7 +129,7 @@ const characters = [
   {
     id: 10,
     name: "Cream & Cheese",
-    image: "../Assets/Images/cream-cheese.jpg",
+    image: "/api/images/cream-cheese.png",
     quote: "Let's do our best, Cheese!",
     attack: 3,
     defense: 4,
@@ -143,7 +143,7 @@ const characters = [
   {
     id: 11,
     name: "Big the Cat",
-    image: "../Assets/Images/big.jpg",
+    image: "/api/images/big.png",
     quote: "I'm just looking for Froggy.",
     attack: 10,
     defense: 9,
@@ -157,7 +157,7 @@ const characters = [
   {
     id: 12,
     name: "Gemerl",
-    image: "../Assets/Images/gemerl.jpg",
+    image: "/api/images/gemerl.png",
     quote: "My mission is to protect Cream.",
     attack: 8,
     defense: 10,
@@ -171,8 +171,8 @@ const characters = [
     {
     id: 13,
     name: "Metal Sonic",
-    image: "/images/metal-sonic.jpg",
-    quote: "I am the real Sonic.",
+    image: "/api/images/metal-sonic.png",
+    quote: "I am the one true Sonic.",
     attack: 9,
     defense: 9,
     health: 120,
@@ -185,7 +185,7 @@ const characters = [
   {
     id: 14,
     name: "Blaze",
-    image: "/images/blaze.jpg",
+    image: "/api/images/blaze.png",
     quote: "I must fulfill my duty.",
     attack: 9,
     defense: 7,
@@ -199,7 +199,7 @@ const characters = [
   {
     id: 15,
     name: "Silver",
-    image: "/images/silver.jpg",
+    image: "/api/images/silver.png",
     quote: "It's no use!",
     attack: 7,
     defense: 8,
@@ -213,7 +213,7 @@ const characters = [
   {
     id: 16,
     name: "Motobug",
-    image: "/images/motobug.jpg",
+    image: "/api/images/motobug.png",
     quote: "BEEP BEEP!",
     attack: 1,
     defense: 1,
@@ -227,7 +227,7 @@ const characters = [
   {
     id: 17,
     name: "Sage",
-    image: "/images/sage.jpg",
+    image: "/api/images/sage.png",
     quote: "The World is Father's to rule.",
     attack: 5,
     defense: 8,
@@ -237,7 +237,148 @@ const characters = [
     specialtype: "Massheal",
     specialEffect: 9,
     unlocked: false
+  },
+  {
+    id: 18,
+    name: "Infinite",
+    image: "/api/images/infinite.png",
+    quote: "I am the ultimate power!",
+    attack: 10,
+    defense: 6,
+    health: 75,
+    description: "A mysterious and incredibly dangerous jackal who wields the power of the Phantom Ruby. Infinite specializes in overwhelming opponents with devastating attacks and reality-bending illusions.",
+    specialAbility: "Phantom Catastrophe",
+    specialtype: "DamageEffect",
+    specialEffect: 10,
+    unlocked: false
+  },
+  {
+    id: 19,
+    name: "Omega",
+    image: "/api/images/omega.png",
+    quote: "I WILL PROVE I AM THE STRONGEST!",
+    attack: 9,
+    defense: 8,
+    health: 120,
+    description: "The E-Series robot designated E-123 Omega. Equipped with overwhelming firepower and exceptional durability, Omega is a relentless combat machine with an undying hatred for Eggman's creations.",
+    specialAbility: "Maximum Firepower",
+    specialtype: "DamageEffect",
+    specialEffect: 8,
+    unlocked: false
+  },
+  {
+    id: 20,
+    name: "Sally Acorn",
+    image: "/api/images/sally.png",
+    quote: "We fight for the freedom of everyone!",
+    attack: 6,
+    defense: 7,
+    health: 95,
+    description: "A courageous leader and brilliant strategist of the Freedom Fighters. Sally combines tactical intelligence, resourcefulness, and determination to support her team and outsmart her enemies.",
+    specialAbility: "Nicole Support",
+    specialtype: "Shield",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 21,
+    name: "Rotor",
+    image: "/api/images/rotor.png",
+    quote: "I've got an invention for that!",
+    attack: 5,
+    defense: 8,
+    health: 105,
+    description: "The Freedom Fighters' resident mechanic and inventor. Rotor uses his engineering expertise and technological inventions to protect his allies and overcome difficult situations.",
+    specialAbility: "Defense Deployment",
+    specialtype: "Shield",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 22,
+    name: "Bunnie",
+    image: "/api/images/bunnie.png",
+    quote: "Sugar, you're gonna regret that!",
+    attack: 8,
+    defense: 9,
+    health: 120,
+    description: "A powerful and dependable Freedom Fighter with cybernetic enhancements. Bunnie's mechanical limbs give her tremendous strength and durability, making her a formidable close-range combatant.",
+    specialAbility: "Laser Barrage",
+    specialtype: "DamageEffect",
+    specialEffect: 8,
+    unlocked: false
+  },
+  {
+    id: 23,
+    name: "Antoine",
+    image: "/api/images/antoine.png",
+    quote: "I shall defend my friends!",
+    attack: 6,
+    defense: 7,
+    health: 90,
+    description: "A brave Freedom Fighter who has grown from a nervous soldier into a capable and devoted warrior. Antoine relies on his swordsmanship, courage, and dedication to protect his friends. He wields one of the powerful sacred swords of his kingdom, which grants him enhanced combat abilities and the ability to cut through anything.",
+    specialAbility: "Valiant Strike",
+    specialtype: "Blitz",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 24,
+    name: "Vector",
+    image: "/api/images/vector.png",
+    quote: "If there's a job, the Chaotix are on the case!",
+    attack: 9,
+    defense: 7,
+    health: 115,
+    description: "The strong-willed leader of the Chaotix Detective Agency. Vector combines immense physical strength with a sharp sense of determination, making him a powerful and dependable fighter.",
+    specialAbility: "Chaotix Crusher",
+    specialtype: "DamageEffect",
+    specialEffect: 8,
+    unlocked: false
+  },
+  {
+    id: 25,
+    name: "Charmy",
+    image: "/api/images/charmy.png",
+    quote: "This is gonna be fun!",
+    attack: 4,
+    defense: 3,
+    health: 65,
+    description: "The energetic and playful youngest member of the Chaotix. Charmy makes up for his limited strength and durability with incredible aerial mobility and unpredictable movements.",
+    specialAbility: "Bee Blitz",
+    specialtype: "Blitz",
+    specialEffect: 10,
+    unlocked: false
+  },
+  {
+    id: 26,
+    name: "Espio",
+    image: "/api/images/espio.png",
+    quote: "Patience and discipline bring victory.",
+    attack: 7,
+    defense: 6,
+    health: 85,
+    description: "A disciplined ninja and member of the Chaotix. Espio relies on stealth, precision, and incredible agility to strike opponents before they have a chance to react.",
+    specialAbility: "Ninja Vanish",
+    specialtype: "Blitz",
+    specialEffect: 9,
+    unlocked: false
+  },
+  {
+    id: 27,
+    name: "GUN Robot",
+    image: "/api/images/gun-robot.png",
+    quote: "HOSTILE TARGET DETECTED. ENGAGING.",
+    attack: 7,
+    defense: 8,
+    health: 110,
+    description: "A heavily armored combat robot deployed by the Guardian Units of Nations. Built for battlefield enforcement, it combines reliable defensive armor with powerful military-grade weaponry.",
+    specialAbility: "Combat Suppression",
+    specialtype: "DamageEffect",
+    specialEffect: 8,
+    unlocked: false
   }
 ];
+
 
 export default characters;
