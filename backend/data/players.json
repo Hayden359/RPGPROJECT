@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "username": "PlaytestUser",
+    "password": "testpass",
+    "unlockedCharacters": [
+      4,
+      5,
+      3,
+      1
+    ],
+    "readyToCollectCharacters": [],
+    "unlockedAchievements": [
+      1,
+      8,
+      9,
+      3,
+      4,
+      5,
+      2
+    ],
+    "achievementAmounts": {
+      "login": 1,
+      "defend": 1,
+      "attack": 200,
+      "special": 16,
+      "defeat": 6,
+      "timeAttack": 0,
+      "storyProgress": 2,
+      "unlockCharacter": 2,
+      "teamBuilder": 5
+    },
+    "rings": 850,
+    "powerups": [
+      1
+    ],
+    "storyProgress": 2,
+    "TimeAttackBestTimes": {
+      "Easy": null,
+      "Normal": null,
+      "Hard": null
+    }
+  },
+  {
+    "id": 2,
+    "username": "BrotherJ",
+    "password": "PASSWORD",
+    "unlockedCharacters": [
+      4,
+      5,
+      3
+    ],
+    "readyToCollectCharacters": [],
+    "unlockedAchievements": [
+      1,
+      8,
+      3,
+      4
+    ],
+    "achievementAmounts": {
+      "login": 1,
+      "defend": 0,
+      "attack": 3,
+      "special": 1,
+      "defeat": 0,
+      "timeAttack": 0,
+      "storyProgress": 0,
+      "unlockCharacter": 1,
+      "teamBuilder": 0
+    },
+    "rings": 450,
+    "powerups": [],
+    "storyProgress": 0,
+    "TimeAttackBestTimes": {
+      "Easy": null,
+      "Normal": null,
+      "Hard": null
+    }
+  },
+  {
+    "id": 3,
+    "username": "Had",
+    "password": "PASSWORD",
+    "unlockedCharacters": [
+      4,
+      5,
+      3,
+      1
+    ],
+    "readyToCollectCharacters": [],
+    "unlockedAchievements": [
+      1,
+      8,
+      9,
+      3,
+      4,
+      5,
+      2
+    ],
+    "achievementAmounts": {
+      "login": 1,
+      "defend": 1,
+      "attack": 99,
+      "special": 15,
+      "defeat": 4,
+      "timeAttack": 0,
+      "storyProgress": 2,
+      "unlockCharacter": 2,
+      "teamBuilder": 6
+    },
+    "rings": 850,
+    "powerups": [
+      1
+    ],
+    "storyProgress": 2,
+    "TimeAttackBestTimes": {
+      "Easy": null,
+      "Normal": null,
+      "Hard": null
+    }
+  }
+]

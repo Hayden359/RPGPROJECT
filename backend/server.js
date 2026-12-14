@@ -1,5 +1,8 @@
 import http from "node:http";
-import { readFile } from "node:fs/promises";
+import {
+  readFile,
+  writeFile,
+} from "node:fs/promises";
 import { extname, join } from "node:path";
 import characters from "./data/Characters.js";
 import achievementRewards from "./data/AchievementRewards.js";
@@ -9,6 +12,40 @@ import players, {
 } from "./data/PlayerData.js";
 
 const port = Number(process.env.PORT) || 3001;
+const playerFile = join(
+  process.cwd(),
+  "backend",
+  "data",
+  "players.json"
+);
+
+async function loadPlayers() {
+  try {
+    const storedPlayers = JSON.parse(
+      await readFile(playerFile, "utf8")
+    );
+
+    if (!Array.isArray(storedPlayers)) {
+      throw new Error(
+        "Persisted player data must be an array"
+      );
+    }
+
+    players.splice(0, players.length, ...storedPlayers);
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      throw error;
+    }
+  }
+}
+
+async function savePlayers() {
+  await writeFile(
+    playerFile,
+    JSON.stringify(players, null, 2),
+    "utf8"
+  );
+}
 
 function readJson(request) {
   return new Promise((resolve, reject) => {
@@ -57,6 +94,8 @@ function getPublicPlayer(player) {
     readyToCollectCharacters: player.readyToCollectCharacters,
     unlockedAchievements: player.unlockedAchievements,
     achievementAmounts: player.achievementAmounts,
+    rings: player.rings,
+    powerups: player.powerups,
     storyProgress: player.storyProgress,
     TimeAttackBestTimes: player.TimeAttackBestTimes,
   };
@@ -75,6 +114,14 @@ function ensurePlayerProgress(player) {
     player.unlockedAchievements = [];
   }
 
+  if (typeof player.rings !== "number") {
+    player.rings = 0;
+  }
+
+  if (!Array.isArray(player.powerups)) {
+    player.powerups = [];
+  }
+
   if (!player.achievementAmounts) {
     player.achievementAmounts = createAchievementAmounts();
   }
@@ -86,35 +133,93 @@ function ensurePlayerProgress(player) {
   }
 }
 
-function applyLoginAchievement(player) {
+function applyAchievement(player, achievementType, amount = 1) {
   ensurePlayerProgress(player);
 
-  const loginReward = achievementRewards.find(
-    ({ achievementType }) => achievementType === "login"
+  const reward = achievementRewards.find(
+    (achievement) =>
+      achievement.achievementType === achievementType
   );
 
-  if (!loginReward) {
+  if (!reward) {
     return;
   }
 
-  player.achievementAmounts.login += 1;
+  const increment =
+    amount === undefined
+      ? 1
+      : Number.isFinite(amount) && amount >= 0
+        ? amount
+        : 0;
+  player.achievementAmounts[achievementType] += increment;
 
   if (
-    player.achievementAmounts.login < loginReward.amountToUnlock ||
-    player.unlockedAchievements.includes(loginReward.id)
+    player.achievementAmounts[achievementType] <
+      reward.amountToUnlock ||
+    player.unlockedAchievements.includes(reward.id)
   ) {
     return;
   }
 
-  player.unlockedAchievements.push(loginReward.id);
+  player.unlockedAchievements.push(reward.id);
+
+  if (reward.rewardType === "character") {
+    if (
+      !player.unlockedCharacters.includes(reward.reward) &&
+      !player.readyToCollectCharacters.includes(reward.reward)
+    ) {
+      player.readyToCollectCharacters.push(reward.reward);
+    }
+  } else if (reward.rewardType === "Rings") {
+    player.rings += reward.reward;
+  } else if (reward.rewardType === "powerup") {
+    player.powerups.push(reward.reward);
+  }
+}
+
+function applyLoginAchievement(player) {
+  applyAchievement(player, "login", 1);
+}
+
+function applyStoryReward(player, reward) {
+  if (!reward) {
+    return false;
+  }
+
+  const rewardType =
+    String(reward.type || "").toLowerCase();
+  const rewardId = reward.RewardId;
+
+  if (rewardType === "character") {
+    if (
+      player.unlockedCharacters.includes(rewardId) ||
+      player.readyToCollectCharacters.includes(rewardId)
+    ) {
+      return false;
+    }
+
+    player.readyToCollectCharacters.push(rewardId);
+    return true;
+  }
+
+  if (rewardType === "rings") {
+    player.rings += rewardId;
+    return true;
+  }
 
   if (
-    loginReward.rewardType === "character" &&
-    !player.unlockedCharacters.includes(loginReward.reward) &&
-    !player.readyToCollectCharacters.includes(loginReward.reward)
+    rewardType === "powerup" ||
+    rewardType === "powerupcard"
   ) {
-    player.readyToCollectCharacters.push(loginReward.reward);
+    if (player.powerups.includes(rewardId)) {
+      return false;
+    }
+
+    player.powerups.push(rewardId);
+    return true;
   }
+
+  return false;
 }
 
 const server = http.createServer(async (request, response) => {
@@ -122,6 +227,14 @@ const server = http.createServer(async (request, response) => {
 
   if (request.method === "GET" && url.pathname === "/api/characters") {
     sendJson(response, 200, characters);
+    return;
+  }
+
+  if (
+    request.method === "GET" &&
+    url.pathname === "/api/achievements"
+  ) {
+    sendJson(response, 200, achievementRewards);
     return;
   }
 
@@ -181,6 +294,7 @@ const server = http.createServer(async (request, response) => {
       }
 
       applyLoginAchievement(player);
+      await savePlayers();
       sendJson(response, 200, getPublicPlayer(player));
     } catch (error) {
       sendJson(response, 400, { error: error.message });
@@ -230,6 +344,7 @@ const server = http.createServer(async (request, response) => {
 
       players.push(player);
       applyLoginAchievement(player);
+      await savePlayers();
       sendJson(response, 201, getPublicPlayer(player));
     } catch (error) {
       sendJson(response, 400, { error: error.message });
@@ -271,7 +386,87 @@ const server = http.createServer(async (request, response) => {
           (id) => id !== characterId
         );
       player.unlockedCharacters.push(characterId);
+      applyAchievement(player, "unlockCharacter", 1);
+      await savePlayers();
       sendJson(response, 200, getPublicPlayer(player));
+    } catch (error) {
+      sendJson(response, 400, { error: error.message });
+    }
+
+    return;
+  }
+
+  const achievementMatch = url.pathname.match(
+    /^\/api\/players\/(\d+)\/achievements$/
+  );
+
+  if (request.method === "POST" && achievementMatch) {
+    try {
+      const player = players.find(
+        ({ id }) => id === Number(achievementMatch[1])
+      );
+      const { achievementType, amount } = await readJson(request);
+
+      if (!player) {
+        sendJson(response, 404, { error: "Player not found" });
+        return;
+      }
+
+      applyAchievement(player, achievementType, amount);
+      await savePlayers();
+      sendJson(response, 200, getPublicPlayer(player));
+    } catch (error) {
+      sendJson(response, 400, { error: error.message });
+    }
+    return;
+  }
+
+  const storyProgressMatch = url.pathname.match(
+    /^\/api\/players\/(\d+)\/story-progress$/
+  );
+
+  if (request.method === "POST" && storyProgressMatch) {
+    try {
+      const player = players.find(
+        ({ id }) => id === Number(storyProgressMatch[1])
+      );
+      const { storyProgress, reward } =
+        await readJson(request);
+
+      if (!player) {
+        sendJson(response, 404, { error: "Player not found" });
+        return;
+      }
+
+      if (
+        !Number.isInteger(storyProgress) ||
+        storyProgress < player.storyProgress
+      ) {
+        sendJson(response, 400, {
+          error: "Invalid story progress",
+        });
+        return;
+      }
+
+      const progressAdded =
+        storyProgress - player.storyProgress;
+      const isNewStory =
+        progressAdded > 0;
+      player.storyProgress = storyProgress;
+      applyAchievement(
+        player,
+        "storyProgress",
+        progressAdded
+      );
+      const rewardGranted =
+        isNewStory
+          ? applyStoryReward(player, reward)
+          : false;
+      await savePlayers();
+      sendJson(response, 200, {
+        ...getPublicPlayer(player),
+        rewardGranted,
+      });
     } catch (error) {
       sendJson(response, 400, { error: error.message });
     }
@@ -297,6 +492,17 @@ const server = http.createServer(async (request, response) => {
   sendJson(response, 404, { error: "Not found" });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`Backend listening at http://127.0.0.1:${port}`);
+async function startServer() {
+  await loadPlayers();
+
+  server.listen(port, "127.0.0.1", () => {
+    console.log(
+      `Backend listening at http://127.0.0.1:${port}`
+    );
+  });
+}
+
+startServer().catch((error) => {
+  console.error("Unable to start backend:", error);
+  process.exitCode = 1;
 });

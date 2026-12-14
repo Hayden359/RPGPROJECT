@@ -5,6 +5,9 @@ import GameSelect from "./Pages/GameSelect";
 import CharacterCard from "./Pages/CharacterCard";
 import TeamBuilder from "./Pages/TeamBuilder";
 import Battle from "./Pages/Battle";
+import BattleResults from "./Pages/BattleResults";
+import Achievements from "./Pages/Achievements";
+import Cutscene from "./Pages/Cutscene";
 import StoryModeMap from "./Pages/StoryModeMap";
 import Home from "./Pages/Home";
 import GameSignIn from "./Pages/GameSignIn";
@@ -13,7 +16,11 @@ import {
   loadUserSignIn,
   saveUserSignIn,
 } from "./Data/UserSignIn";
-import { collectCharacter } from "./api";
+import {
+  collectCharacter,
+  updateAchievement,
+  updateStoryProgress,
+} from "./api";
 
 function App() {
   // Global Game State
@@ -24,7 +31,6 @@ function App() {
 
   // Teams
   const [selectedTeam, setSelectedTeam] = useState([]);
-  const [enemyTeam] = useState([]);
 
   // Battle Settings
   const [difficulty, setDifficulty] = useState("normal");
@@ -51,6 +57,35 @@ function App() {
 
     saveUserSignIn(updatedPlayer);
     setPlayerData(updatedPlayer);
+  }
+
+  async function handleAchievementUpdate(
+    achievementType,
+    amount = 1
+  ) {
+    const updatedPlayer = await updateAchievement(
+      playerData.id,
+      achievementType,
+      amount
+    );
+
+    saveUserSignIn(updatedPlayer);
+    setPlayerData(updatedPlayer);
+  }
+
+  async function handleStoryProgress(
+    storyProgress,
+    reward
+  ) {
+    const updatedPlayer = await updateStoryProgress(
+      playerData.id,
+      storyProgress,
+      reward
+    );
+
+    saveUserSignIn(updatedPlayer);
+    setPlayerData(updatedPlayer);
+    return updatedPlayer;
   }
 
   if (!playerData) {
@@ -82,7 +117,6 @@ function App() {
         <p>Game Mode: {gameMode || "None"}</p>
         <p>Difficulty: {difficulty}</p>
         <p>Selected Team Size: {selectedTeam.length}</p>
-        <p>Enemy Team Size: {enemyTeam.length}</p>
       </div>
 
       <hr />
@@ -127,11 +161,23 @@ function App() {
         />
 
         <Route
+          path="/achievements"
+          element={
+            <Achievements playerData={playerData} />
+          }
+        />
+
+        <Route
           path="/team-builder"
           element={
             <TeamBuilder
               selectedTeam={selectedTeam}
               setSelectedTeam={setSelectedTeam}
+              playerData={playerData}
+              setGameState={setGameState}
+              onAchievementUpdate={
+                handleAchievementUpdate
+              }
             />
           }
         />
@@ -141,11 +187,27 @@ function App() {
           element={
             <Battle
               selectedTeam={selectedTeam}
-              enemyTeam={enemyTeam}
               difficulty={difficulty}
               gameMode={gameMode}
               gameState={gameState}
               setGameState={setGameState}
+              playerData={playerData}
+              onAchievementUpdate={
+                handleAchievementUpdate
+              }
+            />
+          }
+        />
+
+        <Route
+          path="/battle-results"
+          element={
+            <BattleResults
+              playerData={playerData}
+              gameState={gameState}
+              onStoryProgress={
+                handleStoryProgress
+              }
             />
           }
         />
@@ -156,8 +218,16 @@ function App() {
             <StoryModeMap
               selectedTeam={selectedTeam}
               gameMode={gameMode}
+              setSelectedTeam={setSelectedTeam}
+              playerData={playerData}
+              setGameState={setGameState}
             />
           }
+        />
+
+        <Route
+          path="/cutscene"
+          element={<Cutscene />}
         />
       </Routes>
     </div>

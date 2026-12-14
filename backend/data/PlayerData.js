@@ -24,6 +24,8 @@ export function createPlayerData({
         readyToCollectCharacters: [],
         unlockedAchievements: [],
         achievementAmounts: createAchievementAmounts(),
+        rings: 0,
+        powerups: [],
         storyProgress: 0,
         TimeAttackBestTimes: {
             Easy: null,

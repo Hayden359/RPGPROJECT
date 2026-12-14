@@ -99,139 +99,116 @@ function CharacterCard({
     const isCollecting = collectingId === character.id;
 
     return (
-      <div
-        key={character.id}
-        className="ready-character-card"
-      >
+      <div key={character.id} className="rpg-card-item">
         <button
           type="button"
-          className="ready-character-image"
+          className="rpg-card-button ready"
           onClick={() => collectCharacter(character.id)}
           disabled={isCollecting}
           aria-label="Collect character"
         >
-          {renderCharacterImage(
-            character,
-            "character-image",
-            true
-          )}
+          <div className="rpg-card-container">
+            <div className="rpg-card">
+              <div className="rpg-card-front">
+                {renderCharacterImage(
+                  character,
+                  "rpg-card-image",
+                  true
+                )}
+                <div className="rpg-card-front-shade" />
+              </div>
+            </div>
+          </div>
         </button>
-
-        <button
-          type="button"
-          onClick={() => collectCharacter(character.id)}
-          disabled={isCollecting}
-        >
-          {isCollecting ? "Collecting..." : "Collect"}
-        </button>
+        <p className="rpg-card-prompt">
+          {isCollecting ? "Collecting..." : "Click to collect"}
+        </p>
       </div>
     );
   }
 
   function renderCharacterCard(character) {
-    return (
-      <div
-        key={character.id}
-        className={`character-card ${
-          !unlockedCharacterIds.has(character.id) ? "locked" : ""
-        }`}
-      >
-        {!unlockedCharacterIds.has(character.id) && (
-          <div className="lock-icon">🔒</div>
-        )}
+    const isUnlocked = unlockedCharacterIds.has(character.id);
+    const isFlipped = flippedCards[character.id];
 
-        {flippedCards[character.id] ? (
-          <div className="card-back">
-            <h2>{character.name}</h2>
-
-            <p>
-              <strong>Attack:</strong> {character.attack}
-            </p>
-
-            <p>
-              <strong>Defense:</strong> {character.defense}
-            </p>
-
-            <p>
-              <strong>Health:</strong> {character.health}
-            </p>
-
-            <p>
-              <strong>Ability:</strong>{" "}
-              {character.specialAbility}
-            </p>
-
-            <p>
-              <strong>Type:</strong>{" "}
-              {character.specialtype}
-            </p>
-
-            <p>
-              <strong>Power:</strong>{" "}
-              {character.specialEffect}
-            </p>
-
-            <p>{character.description}</p>
-
-            <button
-              onClick={() =>
-                flipCard(character.id)
-              }
-            >
-              Back
-            </button>
-          </div>
-        ) : (
-          <div className="card-front">
+    const card = (
+      <div className="rpg-card-container">
+        <div
+          className={`rpg-card ${
+            isFlipped ? "is-flipped" : ""
+          }`}
+        >
+          <div className="rpg-card-front">
             {renderCharacterImage(
               character,
-              `character-avatar ${
-                !unlockedCharacterIds.has(character.id)
-                  ? "blurred"
-                  : ""
-              }`
+              "rpg-card-image",
+              !isUnlocked
             )}
+            <div className="rpg-card-front-shade" />
+            <div className="rpg-card-front-text">
+              <h2>{isUnlocked ? character.name : "???"}</h2>
+              <p>
+                {isUnlocked
+                  ? `"${character.quote}"`
+                  : "Character Not Unlocked"}
+              </p>
+            </div>
+          </div>
 
-            <h2
-              className={
-                !unlockedCharacterIds.has(character.id)
-                  ? "blurred"
-                  : ""
-              }
-
-            >
-              {unlockedCharacterIds.has(character.id)
-                ? character.name
-                : "???"}
-            </h2>
-
-            <p
-              className={
-                !unlockedCharacterIds.has(character.id)
-                  ? "blurred"
-                  : ""
-              }
-            >
-              {unlockedCharacterIds.has(character.id)
-                ? `"${character.quote}"`
-                : "Character Not Unlocked"}
-            </p>
-
-            {unlockedCharacterIds.has(character.id) ? (
-              <button
-                onClick={() =>
-                  flipCard(character.id)
-                }
-              >
-                View Details
-              </button>
-            ) : (
-              <button disabled>
-                Locked
-              </button>
+          <div className="rpg-card-back">
+            {renderCharacterImage(
+              character,
+              "rpg-card-image rpg-card-back-image"
             )}
+            <div className="rpg-card-back-shade" />
+            <div className="rpg-card-back-text">
+              <h2>{character.name}</h2>
+              <p>
+                <strong>Attack:</strong> {character.attack}
+                {" · "}
+                <strong>Defense:</strong> {character.defense}
+                {" · "}
+                <strong>Health:</strong> {character.health}
+              </p>
+              <p>
+                <strong>Ability:</strong>{" "}
+                {character.specialAbility}
+              </p>
+              <p>{character.description}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
+    return (
+      <div key={character.id} className="rpg-card-item">
+        {isUnlocked ? (
+          <button
+            type="button"
+            className="rpg-card-button"
+            onClick={() => flipCard(character.id)}
+            aria-label={
+              isFlipped
+                ? `Show ${character.name} front`
+                : `Show ${character.name} details`
+            }
+          >
+            {card}
+          </button>
+        ) : (
+          <div className="rpg-card-button locked">
+            {card}
           </div>
         )}
+
+        <p className="rpg-card-prompt">
+          {isUnlocked
+            ? isFlipped
+              ? "Click to return to front"
+              : "Click to see details"
+            : "Locked"}
+        </p>
       </div>
     );
   }
@@ -308,7 +285,7 @@ function CharacterImage({
   if (imageFailed) {
     return (
       <div
-        className="character-avatar"
+        className={`rpg-card-image rpg-card-letter-fallback ${className}`}
         role="img"
         aria-label={
           hideIdentity ? "Unknown character" : character.name
@@ -325,7 +302,7 @@ function CharacterImage({
     <img
       className={`character-image ${className}`}
       src={`${character.image}${separator}retry=${retryAttempt}`}
-      alt={character.name}
+      alt={hideIdentity ? "Unknown character" : character.name}
       onError={() => setImageFailed(true)}
     />
   );

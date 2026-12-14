@@ -53,6 +53,7 @@ const achievementRewards = [
         achievementType: "timeAttack",
         name: "Time Attack",
         description: "Complete a Time Attack challenge",
+        //amount to unlock is based off of time attack best times, which will be implemented in the future. The basic "play time attack" achievement will be unlocked after you have a score for each difficulty level, which will be implemented in the future.
         amountToUnlock: 1,
         rewardType: "Rings",
         reward: 150

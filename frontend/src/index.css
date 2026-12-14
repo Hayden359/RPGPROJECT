@@ -104,7 +104,6 @@ body {
 }
 
 .mode-grid button,
-.character-card button,
 .setting-row select {
   padding: 12px 16px;
   border: 1px solid var(--border);
@@ -140,75 +139,653 @@ body {
   padding: 20px 0 40px;
 }
 
-.character-card {
-  min-height: 280px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  background: var(--code-bg);
-  box-sizing: border-box;
+/* From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/tough-stingray-70
+MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+.rpg-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
-.character-card.locked {
-  opacity: 0.75;
-}
-
-.character-avatar {
-  display: grid;
-  place-items: center;
-  width: 140px;
-  height: 140px;
-  margin: 8px auto 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-bg));
-  color: var(--text-h);
-  font-size: 64px;
-  font-weight: 800;
-}
-
-.character-image {
+.rpg-card-button {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 500px;
-  object-fit: contain;
-  border-radius: 0;
-  background: none;
-}
-
-.ready-character-card {
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--code-bg);
-}
-
-.ready-character-image {
-  display: block;
-  width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
+  color: inherit;
   cursor: pointer;
 }
 
-.blurred {
-  filter: grayscale(1);
+.rpg-card-button:disabled {
+  cursor: wait;
+}
+
+.rpg-card-button.locked {
+  cursor: default;
+}
+
+.rpg-card-container {
+  perspective: 800px;
+}
+
+.rpg-card {
+  position: relative;
+  width: 210px;
+  height: 332px;
+  border-radius: 1em;
+  background: #fffffd;
+  box-shadow: 0 0 6px -4px black;
+  transition: transform 0.75s;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rpg-card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 210px;
+  height: 110px;
+  transform: translate(0, 60%) rotateX(90deg) scale(0.8);
+  border-radius: 100%;
+  background-color: #000a;
+  z-index: -10;
+  filter: blur(24px);
+}
+
+.rpg-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.rpg-card-front,
+.rpg-card-back {
+  position: absolute;
+  inset: 0.7em;
+  overflow: hidden;
+  border-radius: 1.25em;
+  background: #191f1f;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rpg-card-back {
+  transform: rotateY(180deg);
+}
+
+.rpg-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.rpg-card-letter-fallback {
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(
+      135deg,
+      var(--accent),
+      var(--accent-bg)
+    );
+  color: #fffffd;
+  font-size: clamp(5rem, 24vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+
+.rpg-card-front-shade,
+.rpg-card-back-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.12) 55%,
+    rgba(0, 0, 0, 0.05)
+  );
+}
+
+.rpg-card-back-shade {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.98),
+    rgba(0, 0, 0, 0.55) 68%,
+    rgba(0, 0, 0, 0.25)
+  );
+}
+
+.rpg-card-back-image {
+  filter: grayscale(0.35) brightness(0.65);
+  opacity: 0.72;
+}
+
+.rpg-card-front-text,
+.rpg-card-back-text {
+  position: absolute;
+  right: 0.85em;
+  bottom: 0.85em;
+  left: 0.85em;
+  z-index: 2;
+  color: #fffffd;
+  text-align: left;
+  text-shadow: 0 1px 3px #000;
+}
+
+.rpg-card-front-text h2,
+.rpg-card-back-text h2 {
+  margin: 0 0 0.25em;
+  color: #fffffd;
+  font-size: 1.15rem;
+}
+
+.rpg-card-front-text p,
+.rpg-card-back-text p {
+  margin: 0.25em 0;
+  color: #fffffd;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.rpg-card-back-text p:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.rpg-card-button.locked .rpg-card-image,
+.rpg-card-button.ready .rpg-card-image {
+  filter: grayscale(1) brightness(0.72);
+  opacity: 0.55;
+}
+
+.rpg-card-prompt {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.battle-character-card {
+  width: fit-content;
+}
+
+.battle-character-card.selected .rpg-card {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.battle-character-card:disabled {
   opacity: 0.45;
 }
 
-.card-back {
-  min-height: 260px;
+.battle-sprite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.battle-sprite.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.battle-sprite:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.battle-sprite--attacked {
+  border-color: #d7193f !important;
+  box-shadow:
+    0 0 0 3px rgba(215, 25, 63, 0.35),
+    0 0 18px rgba(215, 25, 63, 0.65) !important;
+}
+
+.battle-sprite--healed {
+  border-color: #25c768 !important;
+  box-shadow:
+    0 0 0 3px rgba(37, 199, 104, 0.35),
+    0 0 18px rgba(37, 199, 104, 0.65) !important;
+}
+
+.battle-sprite--shielded {
+  border-color: #2d74ff !important;
+  box-shadow:
+    0 0 0 3px rgba(45, 116, 255, 0.35),
+    0 0 18px rgba(45, 116, 255, 0.65) !important;
+}
+
+.battle-sprite img {
+  width: 150px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.battle-sprite-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 12px;
   text-align: left;
 }
 
-.card-back h2 {
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.story-card strong {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.cutscene-panel {
   text-align: center;
 }
 
-.card-back button {
+.cutscene-characters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  min-height: 220px;
+  margin: 24px 0;
+}
+
+.cutscene-characters img {
+  width: min(210px, 45%);
+  height: 220px;
+  object-fit: contain;
+}
+
+.cutscene-dialogue {
+  min-height: 48px;
+  margin: 16px auto;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.battle-latest-move {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  margin: 16px 0 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.battle-history {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--code-bg);
+  text-align: left;
+}
+
+.battle-history summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.battle-history p {
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+/* From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/smart-liger-5
+MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati) */
+.home-card-parent {
+  width: min(520px, 100%);
+  height: 560px;
+  margin: 24px auto;
+  perspective: 1000px;
+}
+
+.home-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50px;
+  background: linear-gradient(
+    135deg,
+    #0b3cbd 0%,
+    #1f3cc8 48%,
+    #d7193f 100%
+  );
+  transition: all 0.5s ease-in-out;
+  transform-style: preserve-3d;
+  box-shadow:
+    rgba(3, 24, 116, 0) 40px 50px 25px -40px,
+    rgba(3, 24, 116, 0.35) 0 25px 25px -5px;
+}
+
+.home-card-glass {
+  position: absolute;
+  inset: 8px;
+  border-top-right-radius: 100%;
+  border-right: 1px solid rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  border-left: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 55px;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  transform: translate3d(0, 0, 25px);
+  transform-style: preserve-3d;
+  transition: all 0.5s ease-in-out;
+}
+
+.home-card-content {
+  position: relative;
+  z-index: 2;
+  padding: 210px 40px 0 30px;
+  transform: translate3d(0, 0, 26px);
+}
+
+.home-card-content h1 {
+  margin: 0;
+  color: #ffce05;
+  font-size: clamp(28px, 7vw, 42px);
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 12px rgba(4, 10, 80, 0.6);
+}
+
+.home-card-content p {
+  margin: 14px 0 0;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 2px 8px rgba(4, 10, 80, 0.65);
+}
+
+.home-card-bottom {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  left: 24px;
+  z-index: 3;
+  transform: translate3d(0, 0, 26px);
+  transform-style: preserve-3d;
+}
+
+.home-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  transform-style: preserve-3d;
+}
+
+.home-card-action {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: #ffce05;
+  color: #071a64;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: rgba(4, 10, 80, 0.35) 0 7px 10px -5px;
+  transition:
+    transform 0.2s ease-in-out,
+    background 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+}
+
+.home-card-action:last-child {
+  grid-column: 1 / -1;
+}
+
+.home-card-action:hover {
+  background: #d7193f;
+  color: #fff;
+  transform: translate3d(0, 0, 10px);
+}
+
+.home-card-action:active {
+  background: #fff;
+  color: #071a64;
+}
+
+.home-card-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  transform-style: preserve-3d;
+}
+
+.home-card-logo-circle {
+  position: absolute;
+  top: 0;
+  right: 0;
   display: block;
-  margin: 16px auto 0;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 206, 5, 0.16);
+  box-shadow: rgba(4, 10, 80, 0.25) -10px 10px 20px 0;
+  backdrop-filter: blur(5px);
+  transition: all 0.5s ease-in-out;
+}
+
+.home-card-logo-circle1 {
+  width: 280px;
+  transform: translate3d(0, 0, 20px);
+  top: 8px;
+  right: 8px;
+}
+
+.home-card-logo-circle2 {
+  width: 240px;
+  transform: translate3d(0, 0, 40px);
+  top: 10px;
+  right: 10px;
+  transition-delay: 0.4s;
+}
+
+.home-card-logo-circle3 {
+  width: 200px;
+  transform: translate3d(0, 0, 60px);
+  top: 17px;
+  right: 17px;
+  transition-delay: 0.8s;
+}
+
+.home-card-logo-circle4 {
+  width: 160px;
+  transform: translate3d(0, 0, 80px);
+  top: 23px;
+  right: 23px;
+  transition-delay: 1.2s;
+}
+
+.home-card-logo-circle5 {
+  width: 120px;
+  transform: translate3d(0, 0, 100px);
+  top: 30px;
+  right: 30px;
+  display: grid;
+  place-content: center;
+  transition-delay: 1.6s;
+}
+
+.home-card-logo-circle5 img {
+  width: 118px;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-card-parent:hover .home-card {
+  transform: rotate3d(1, 1, 0, 30deg);
+  box-shadow:
+    rgba(215, 25, 63, 0.3) 30px 50px 25px -40px,
+    rgba(11, 60, 189, 0.22) 0 25px 30px 0;
+}
+
+.home-card-parent:hover
+  .home-card-logo-circle2 {
+  transform: translate3d(0, 0, 60px);
+}
+
+.home-card-parent:hover
+  .home-card-logo-circle3 {
+  transform: translate3d(0, 0, 80px);
+}
+
+.home-card-parent:hover
+  .home-card-logo-circle4 {
+  transform: translate3d(0, 0, 100px);
+}
+
+.home-card-parent:hover
+  .home-card-logo-circle5 {
+  transform: translate3d(0, 0, 120px);
+}
+
+/* From Uiverse.io by JohnnyCSilva - https://uiverse.io/JohnnyCSilva/jolly-elephant-67
+MIT License, Copyright (c) JohnnyCSilva (João Silva) */
+.achievement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(252px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  margin-top: 24px;
+}
+
+.achievement-card {
+  width: 252px;
+  height: 265px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: #fff;
+  box-shadow:
+    15px 15px 30px #bebebe,
+    -15px -15px 30px #fff;
+  transition: 0.2s ease-in-out;
+}
+
+.achievement-card.unlocked {
+  border-color: #ffce05;
+  box-shadow:
+    0 10px 24px rgba(215, 25, 63, 0.28),
+    0 0 0 3px rgba(255, 206, 5, 0.35);
+}
+
+.achievement-card-img {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  width: 100%;
+  height: 50%;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  background: linear-gradient(135deg, #0b3cbd, #d7193f);
+}
+
+.achievement-card-save {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: 20px;
+  border-radius: 10px;
+  background: #fff;
+  transition: 0.2s ease-in-out;
+}
+
+.achievement-card-save img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.achievement-card-text {
+  display: flex;
+  flex-direction: column;
+  margin: 20px;
+  color: #111;
+}
+
+.achievement-card-text h2 {
+  margin: 0;
+  color: #071a64;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.achievement-card-text p {
+  margin: 8px 0 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.achievement-card-icon-box {
+  display: flex;
+  align-items: center;
+  width: 78%;
+  margin-top: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #e3fff9;
+}
+
+.achievement-card-icon-box img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+.achievement-card-icon-box span {
+  margin-left: 10px;
+  color: #0b3cbd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.achievement-card:hover {
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-card-save:hover {
+  transform: scale(1.1) rotate(10deg);
 }
 
 @media (max-width: 640px) {

@@ -13,6 +13,10 @@ export function fetchCharacters() {
   return requestJson("/api/characters");
 }
 
+export function fetchAchievements() {
+  return requestJson("/api/achievements");
+}
+
 export function fetchPlayer(playerId) {
   return requestJson(`/api/players/${playerId}`);
 }
@@ -45,4 +49,44 @@ export function collectCharacter(playerId, characterId) {
     },
     body: JSON.stringify({ characterId }),
   });
+}
+
+export function updateAchievement(
+  playerId,
+  achievementType,
+  amount = 1
+) {
+  return requestJson(
+    `/api/players/${playerId}/achievements`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        achievementType,
+        amount,
+      }),
+    }
+  );
+}
+
+export function updateStoryProgress(
+  playerId,
+  storyProgress,
+  reward
+) {
+  return requestJson(
+    `/api/players/${playerId}/story-progress`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        storyProgress,
+        reward,
+      }),
+    }
+  );
 }
