@@ -906,6 +906,13 @@ function Battle({
           ))}
         </div>
       </details>
+      <button
+              type="button"
+              className="home-card-action"
+              onClick={() =>
+                window.location.href = "/Home"
+              }
+            >HOME</button>
     </main>
   );
 }

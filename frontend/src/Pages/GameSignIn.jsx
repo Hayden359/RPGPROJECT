@@ -68,6 +68,7 @@ function GameSignIn({ onSignIn, offlineMode }) {
                     : "New player? Create an account"}
             </button>
         </div>
+        
     );
 }
 

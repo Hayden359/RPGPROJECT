@@ -65,8 +65,17 @@ function GameSelect({ gameMode, setGameMode, difficulty, setDifficulty }) {
           {gameMode} mode — {difficulty} difficulty
         </p>
       )
+      
       }
+         <button
+              type="button"
+              className="home-card-action"
+              onClick={() =>
+                window.location.href = "/Home"
+              }
+            >HOME</button>
     </main>
+    
   );
 }
 

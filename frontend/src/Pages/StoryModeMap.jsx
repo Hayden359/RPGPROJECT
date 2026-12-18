@@ -87,6 +87,13 @@ function StoryModeMap({
           </div>
         </section>
       ))}
+         <button
+              type="button"
+              className="home-card-action"
+              onClick={() =>
+                window.location.href = "/Home"
+              }
+            >HOME</button>
     </main>
   );
 }

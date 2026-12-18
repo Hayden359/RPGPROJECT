@@ -38,8 +38,12 @@ function CharacterCard({
 
     return () => {
       isActive = false;
+      
     };
-  }, []);
+    
+  },
+  
+  []);
 
   function flipCard(id) {
     setFlippedCards((prev) => ({
@@ -240,7 +244,13 @@ function CharacterCard({
       )}
 
       <h2>Unlocked Characters</h2>
-
+     <button
+              type="button"
+              className="home-card-action"
+              onClick={() =>
+                window.location.href = "/Home"
+              }
+            >HOME</button>
       <div className="character-list">
         {unlockedCharacters.map(
           renderCharacterCard

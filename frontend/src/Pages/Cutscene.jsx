@@ -96,6 +96,7 @@ function Cutscene() {
       </button>
     </main>
   );
+
 }
 
 export default Cutscene;
