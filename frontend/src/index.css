@@ -444,6 +444,10 @@ MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
   box-shadow: var(--shadow);
 }
 
+.battle-page {
+  max-width: 1200px;
+}
+
 .battle-history {
   margin-top: 24px;
   padding: 12px 16px;

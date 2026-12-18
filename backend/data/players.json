@@ -103,13 +103,13 @@
     "achievementAmounts": {
       "login": 4,
       "defend": 2,
-      "attack": 320,
+      "attack": 322,
       "special": 40,
       "defeat": 17,
       "timeAttack": 0,
       "storyProgress": 6,
       "unlockCharacter": 3,
-      "teamBuilder": 10
+      "teamBuilder": 13
     },
     "rings": 1650,
     "powerups": [

@@ -26,6 +26,7 @@ import {
   getActivePowerUps,
 } from "../Utils/BattlePowerUps";
 import BattleSprite from "../Components/BattleSprite";
+import BattleScene from "../Components/BattleScene";
 
 function isSupportSpecial(character) {
   const specialType =
@@ -86,6 +87,7 @@ function Battle({
     useState(null);
   const [teamupActive, setTeamupActive] = useState(false);
   const [moveEffects, setMoveEffects] = useState({});
+  const [setting] = useState(battleSettings.setting);
 
   useEffect(() => {
     let isActive = true;
@@ -741,9 +743,68 @@ function Battle({
     playerActor && selectedMove
       ? getTargetCandidates(playerActor, selectedMove)
       : [];
+  const selectedTargetIsEnemy =
+    selectedTargetId &&
+    battle.enemyTeam.some(
+      (character) =>
+        (character.instanceId ||
+          character.id) === selectedTargetId
+    );
+  const battleFocus = selectedTargetIsEnemy
+    ? "enemy-focus"
+    : "player-focus";
+
+  function renderPlayer(character) {
+    const characterKey =
+      character.instanceId || character.id;
+
+    return (
+      <BattleSprite
+        key={characterKey}
+        character={character}
+        selected={
+          selectedPlayerId === characterKey ||
+          selectedTeammateId === characterKey ||
+          selectedTargetId === characterKey
+        }
+        disabled={character.health <= 0}
+        defeated={character.health <= 0}
+        ariaLabel={`Use ${character.name}`}
+        effect={moveEffects[characterKey]}
+        onClick={() => selectPlayer(characterKey)}
+      />
+    );
+  }
+
+  function renderEnemy(character) {
+    const characterKey =
+      character.instanceId || character.id;
+
+    return (
+      <BattleSprite
+        key={characterKey}
+        character={character}
+        selected={selectedTargetId === characterKey}
+        disabled={
+          character.health <= 0 ||
+          !targetCandidates.some(
+            (target) =>
+              (target.instanceId ||
+                target.id) === characterKey
+          )
+        }
+        defeated={character.health <= 0}
+        effect={moveEffects[characterKey]}
+        ariaLabel={`Target ${character.name}`}
+        onClick={() =>
+          setSelectedTargetId(characterKey)
+        }
+      />
+    );
+  }
 
   return (
-    <main className="page-panel">
+    <main className="page-panel battle-page">
       <h1>Battle — Turn {battle.turn}</h1>
 
       <div
@@ -760,86 +821,14 @@ function Battle({
         </p>
       )}
 
-      <section>
-        <h2>Your Characters</h2>
-        <div className="character-list">
-          {battle.playerTeam.map((character) => (
-            <BattleSprite
-              key={character.instanceId ||
-                character.id}
-              character={character}
-              selected={
-                selectedPlayerId ===
-                  (character.instanceId ||
-                    character.id) ||
-                selectedTeammateId ===
-                  (character.instanceId ||
-                    character.id) ||
-                selectedTargetId ===
-                (character.instanceId ||
-                  character.id)
-              }
-              disabled={character.health <= 0}
-              defeated={character.health <= 0}
-              ariaLabel={`Use ${character.name}`}
-              effect={
-                moveEffects[
-                  character.instanceId ||
-                    character.id
-                ]
-              }
-              onClick={() =>
-                selectPlayer(
-                  character.instanceId ||
-                    character.id
-                )
-              }
-            />
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2>Enemies</h2>
-        <div className="character-list">
-          {battle.enemyTeam.map((character) => (
-            <BattleSprite
-              key={character.instanceId ||
-                character.id}
-              character={character}
-              selected={
-                selectedTargetId ===
-                (character.instanceId ||
-                  character.id)
-              }
-              disabled={
-                character.health <= 0 ||
-                !targetCandidates.some(
-                  (target) =>
-                    (target.instanceId ||
-                      target.id) ===
-                    (character.instanceId ||
-                      character.id)
-                )
-              }
-              defeated={character.health <= 0}
-              effect={
-                moveEffects[
-                  character.instanceId ||
-                    character.id
-                ]
-              }
-              ariaLabel={`Target ${character.name}`}
-              onClick={() =>
-                setSelectedTargetId(
-                  character.instanceId ||
-                    character.id
-                )
-              }
-            />
-          ))}
-        </div>
-      </section>
+      <BattleScene
+        setting={setting}
+        focus={battleFocus}
+        playerTeam={battle.playerTeam}
+        enemyTeam={battle.enemyTeam}
+        renderPlayer={renderPlayer}
+        renderEnemy={renderEnemy}
+      />
 
       {playerActor && (
         <section>

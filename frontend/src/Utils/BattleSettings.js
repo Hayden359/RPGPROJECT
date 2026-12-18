@@ -1,4 +1,5 @@
 export const DEFAULT_BATTLE_SETTINGS = {
+  setting: "forest",
   teamupTurnThreshold: 10,
   maxPowerUps: 4,
   powerUps: [],
@@ -12,6 +13,11 @@ export function getBattleSettings(
   const storySettings = storyCard?.subData ?? {};
 
   return {
+    setting:
+      (
+        storySettings.GameSetting ||
+        DEFAULT_BATTLE_SETTINGS.setting
+      ).toLowerCase(),
     difficulty:
       (
         storySettings.GameDifficulty ||

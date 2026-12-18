@@ -1,0 +1,187 @@
+.battle-scene {
+  position: relative;
+  width: 100%;
+  min-height: 900px;
+  overflow: hidden;
+  perspective: 2200px;
+  border-radius: 16px;
+  background: #111;
+}
+
+.world-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px) brightness(0.45);
+  z-index: 0;
+}
+
+.backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08),
+    rgba(0, 0, 0, 0.7)
+  );
+  z-index: 1;
+}
+
+.battle-stage {
+  position: relative;
+  width: 90%;
+  height: 420px;
+  margin: 240px auto 0;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.8s ease,
+    scale 0.8s ease;
+  transform: rotateX(62deg) rotateZ(-45deg);
+  z-index: 5;
+}
+
+.enemy-focus .battle-stage {
+  transform: rotateX(62deg) rotateZ(135deg);
+}
+
+.player-focus .battle-stage {
+  transform: rotateX(62deg) rotateZ(-45deg);
+}
+
+.battle-shadow {
+  position: absolute;
+  bottom: 55px;
+  left: 50%;
+  width: 90%;
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.65),
+    transparent
+  );
+  filter: blur(30px);
+  z-index: 2;
+}
+
+.battle-floor {
+  position: absolute;
+  inset: 0;
+  border: 10px solid rgba(180, 150, 80, 0.8);
+  border-radius: 25px;
+  background-color: #44582a;
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    inset 0 0 60px rgba(255, 255, 255, 0.08),
+    0 0 60px rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.arena-side {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: translateZ(35px) rotateX(-62deg);
+  z-index: 1;
+}
+
+.enemy-side {
+  top: 0;
+  transform-origin: 50% 100%;
+}
+
+.player-side {
+  bottom: 0;
+  transform-origin: 50% 0;
+}
+
+.arena-layer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.background-layer {
+  z-index: 1;
+  opacity: 0.45;
+  transform: translateZ(10px);
+}
+
+.midground-layer {
+  z-index: 2;
+  transform: translateZ(25px);
+}
+
+.foreground-layer {
+  z-index: 8;
+  transform: translateZ(50px);
+}
+
+.character-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 1fr;
+  place-items: center;
+  gap: 8px;
+  padding: 16px;
+  transform: translateZ(35px);
+  box-sizing: border-box;
+}
+
+.character-layer .battle-sprite {
+  min-width: 0;
+  max-width: 190px;
+  padding: 8px;
+  background: rgba(244, 243, 236, 0.88);
+}
+
+.character-layer .battle-sprite img {
+  width: 110px;
+  height: 130px;
+}
+
+.character-layer .battle-sprite-stats {
+  font-size: 10px;
+}
+
+@media (max-width: 900px) {
+  .battle-scene {
+    min-height: 760px;
+  }
+
+  .battle-stage {
+    height: 360px;
+    margin-top: 200px;
+  }
+
+  .character-layer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .character-layer .battle-sprite {
+    max-width: 130px;
+  }
+
+  .character-layer .battle-sprite img {
+    width: 72px;
+    height: 84px;
+  }
+
+  .character-layer .battle-sprite-stats span {
+    display: none;
+  }
+}
