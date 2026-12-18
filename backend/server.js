@@ -6,6 +6,7 @@ import {
 import { extname, join } from "node:path";
 import characters from "./data/Characters.js";
 import achievementRewards from "./data/AchievementRewards.js";
+import { Currentversion } from "./data/versionData.js";
 import players, {
   createAchievementAmounts,
   createPlayerData,
@@ -235,6 +236,14 @@ const server = http.createServer(async (request, response) => {
     url.pathname === "/api/achievements"
   ) {
     sendJson(response, 200, achievementRewards);
+    return;
+  }
+
+  if (
+    request.method === "GET" &&
+    url.pathname === "/api/version"
+  ) {
+    sendJson(response, 200, Currentversion);
     return;
   }
 

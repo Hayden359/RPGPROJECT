@@ -23,7 +23,7 @@ const StoryCards = [
                 },
                 reward: {
                     type: "Rings",
-                    RewardId: 100 // Tails
+                    RewardId: 100
                 }
             },
             {
@@ -46,7 +46,99 @@ const StoryCards = [
                 },
                 reward: {
                     type: "character",
-                    RewardId: 1 // Shadow
+                    RewardId: 1
+                }
+            },
+            {
+                id: 3,
+                title: "Mechanical Mayhem",
+                description: "Sonic and Knuckles encounter a squad of Eggman's robots. They'll need to work together to clear the machines out before they can continue their search.",
+                subData: {
+                    cutscene: true,
+                    game: true,
+                    cutsceneId: 3, 
+                    gameId: 3,
+                    characterAvailability: ["Sonic", "Knuckles"],
+                    gameType: "Battle",
+                    GameDifficulty: "Normal",
+                    GameObjective: "Defeat the attacking robots.",
+                    GameEnemyTypes: ["Robot", "Robot", "Robot", "Robot", "Robot"],
+                    MovesTeamMode: 5,
+                    SpecialCards: [],
+                    EnemySpecialCards: []
+                },
+                reward: {
+                    type: "Rings",
+                    RewardId: 150
+                }
+            },
+            {
+                id: 4,
+                title: "A New Ally",
+                description: "After defeating the robots, Sonic and Knuckles encounter Sally Acorn. With a new ally joining their team, they prepare to face the dangers ahead.",
+                subData: {
+                    cutscene: true,
+                    game: true,
+                    cutsceneId: 4,
+                    gameId: 4,
+                    characterAvailability: ["Sonic", "Knuckles"],
+                    gameType: "Battle",
+                    GameDifficulty: "Normal",
+                    GameObjective: "Defeat the remaining robots.",
+                    GameEnemyTypes: ["Robot", "Robot", "Robot"],
+                    MovesTeamMode: 5,
+                    SpecialCards: [2],
+                    EnemySpecialCards: []
+                },
+                reward: {
+                    type: "character",
+                    RewardId: 20 // Sally Acorn
+                }
+            },
+            {
+                id: 5,
+                title: "The Chaos Threat",
+                description: "Sally joins Sonic and Knuckles as they face Chaos, a powerful creature whose strength threatens everyone in their path.",
+                subData: {
+                    cutscene: true,
+                    game: true,
+                    cutsceneId: 5,
+                    gameId: 5,
+                    characterAvailability: ["Sonic", "Knuckles", "Sally Acorn"],
+                    gameType: "Battle",
+                    GameDifficulty: "Hard",
+                    GameObjective: "Defeat Chaos.",
+                    GameEnemyTypes: ["Chaos"],
+                    MovesTeamMode: 5,
+                    SpecialCards: [],
+                    EnemySpecialCards: []
+                },
+                reward: {
+                    type: "Rings",
+                    RewardId: 200
+                }
+            },
+            {
+                id: 6,
+                title: "Phantom Army",
+                description: "A mysterious army of Infinite clones appears. Sonic, Knuckles, and Sally must overcome the overwhelming numbers and put an end to the threat.",
+                subData: {
+                    cutscene: true,
+                    game: true,
+                    cutsceneId: 6,
+                    gameId: 6,
+                    characterAvailability: ["Sonic", "Knuckles", "Sally Acorn"],
+                    gameType: "Battle",
+                    GameDifficulty: "Hard",
+                    GameObjective: "Defeat the Infinite clones.",
+                    GameEnemyTypes: ["Infinite", "Infinite", "Infinite", "Infinite"],
+                    MovesTeamMode: 5,
+                    SpecialCards: [],
+                    EnemySpecialCards: [3]
+                },
+                reward: {
+                    type: "Rings",
+                    RewardId: 300
                 }
             }
         ]

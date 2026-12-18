@@ -1,5 +1,10 @@
-import { useState } from "react";
-import { Routes, Route, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import {
+  Routes,
+  Route,
+  Link,
+  useLocation,
+} from "react-router-dom";
 
 import GameSelect from "./Pages/GameSelect";
 import CharacterCard from "./Pages/CharacterCard";
@@ -18,11 +23,14 @@ import {
 } from "./Data/UserSignIn";
 import {
   collectCharacter,
+  getConnectionStatus,
+  syncGameData,
   updateAchievement,
   updateStoryProgress,
 } from "./api";
 
 function App() {
+  const location = useLocation();
   // Global Game State
   const [gameState, setGameState] = useState("menu");
 
@@ -38,6 +46,44 @@ function App() {
   const [playerData, setPlayerData] = useState(
     () => loadUserSignIn()[0] ?? null
   );
+  const [connectionStatus, setConnectionStatus] =
+    useState("checking");
+
+  useEffect(() => {
+    let isActive = true;
+
+    syncGameData().then((result) => {
+      if (!isActive) {
+        return;
+      }
+
+      setConnectionStatus(result.status);
+
+      if (result.player) {
+        saveUserSignIn(result.player);
+        setPlayerData(result.player);
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (getConnectionStatus() !== "offline") {
+      return;
+    }
+
+    syncGameData().then((result) => {
+      setConnectionStatus(result.status);
+
+      if (result.player) {
+        saveUserSignIn(result.player);
+        setPlayerData(result.player);
+      }
+    });
+  }, [location.pathname]);
 
   function handleSignIn(player) {
     saveUserSignIn(player);
@@ -89,7 +135,13 @@ function App() {
   }
 
   if (!playerData) {
-    return <GameSignIn onSignIn={handleSignIn} />;
+    return (
+      <GameSignIn
+        key={connectionStatus}
+        onSignIn={handleSignIn}
+        offlineMode={connectionStatus === "offline"}
+      />
+    );
   }
 
   return (

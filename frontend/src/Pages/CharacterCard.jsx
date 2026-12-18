@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { fetchCharacters } from "../api";
 
 function CharacterCard({
@@ -266,21 +267,10 @@ function CharacterImage({
   className,
   hideIdentity = false,
 }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const [retryAttempt, setRetryAttempt] = useState(0);
-
-  useEffect(() => {
-    if (!imageFailed) {
-      return undefined;
-    }
-
-    const retryTimer = setTimeout(() => {
-      setRetryAttempt((attempt) => attempt + 1);
-      setImageFailed(false);
-    }, 5000);
-
-    return () => clearTimeout(retryTimer);
-  }, [imageFailed]);
+  const location = useLocation();
+  const [failedLocation, setFailedLocation] =
+    useState(null);
+  const imageFailed = failedLocation === location.key;
 
   if (imageFailed) {
     return (
@@ -296,14 +286,12 @@ function CharacterImage({
     );
   }
 
-  const separator = character.image.includes("?") ? "&" : "?";
-
   return (
     <img
       className={`character-image ${className}`}
-      src={`${character.image}${separator}retry=${retryAttempt}`}
+      src={character.image}
       alt={hideIdentity ? "Unknown character" : character.name}
-      onError={() => setImageFailed(true)}
+      onError={() => setFailedLocation(location.key)}
     />
   );
 }

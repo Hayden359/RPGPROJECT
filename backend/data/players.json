@@ -17,24 +17,25 @@
       3,
       4,
       5,
-      2
+      2,
+      7
     ],
     "achievementAmounts": {
       "login": 1,
       "defend": 1,
-      "attack": 200,
-      "special": 16,
-      "defeat": 6,
+      "attack": 308,
+      "special": 24,
+      "defeat": 9,
       "timeAttack": 0,
-      "storyProgress": 2,
+      "storyProgress": 3,
       "unlockCharacter": 2,
-      "teamBuilder": 5
+      "teamBuilder": 10
     },
-    "rings": 850,
+    "rings": 1150,
     "powerups": [
       1
     ],
-    "storyProgress": 2,
+    "storyProgress": 3,
     "TimeAttackBestTimes": {
       "Easy": null,
       "Normal": null,
@@ -85,7 +86,8 @@
       4,
       5,
       3,
-      1
+      1,
+      20
     ],
     "readyToCollectCharacters": [],
     "unlockedAchievements": [
@@ -95,24 +97,25 @@
       3,
       4,
       5,
-      2
+      2,
+      7
     ],
     "achievementAmounts": {
-      "login": 1,
-      "defend": 1,
-      "attack": 99,
-      "special": 15,
-      "defeat": 4,
+      "login": 3,
+      "defend": 2,
+      "attack": 320,
+      "special": 40,
+      "defeat": 17,
       "timeAttack": 0,
-      "storyProgress": 2,
-      "unlockCharacter": 2,
-      "teamBuilder": 6
+      "storyProgress": 6,
+      "unlockCharacter": 3,
+      "teamBuilder": 8
     },
-    "rings": 850,
+    "rings": 1650,
     "powerups": [
       1
     ],
-    "storyProgress": 2,
+    "storyProgress": 6,
     "TimeAttackBestTimes": {
       "Easy": null,
       "Normal": null,

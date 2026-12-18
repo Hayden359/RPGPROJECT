@@ -11,7 +11,9 @@ function readStoredPlayer() {
 
     const player = JSON.parse(storedPlayer);
 
-    return player && typeof player.id === "number"
+    return player &&
+      (typeof player.id === "number" ||
+        player.id === "offline")
       ? player
       : null;
   } catch {

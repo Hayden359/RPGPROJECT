@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { createPlayer, signInPlayer } from "../api";
 
-function GameSignIn({ onSignIn }) {
-    const [isCreatingAccount, setIsCreatingAccount] = useState(false);
+function GameSignIn({ onSignIn, offlineMode }) {
+    const [isCreatingAccount, setIsCreatingAccount] =
+        useState(offlineMode);
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
