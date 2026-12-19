@@ -4,6 +4,7 @@ import {
   Route,
   Link,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 
 import GameSelect from "./Pages/GameSelect";
@@ -31,6 +32,7 @@ import {
 
 function App() {
   const location = useLocation();
+  const navigate = useNavigate();
   // Global Game State
   const [gameState, setGameState] = useState("menu");
 
@@ -43,9 +45,10 @@ function App() {
   // Battle Settings
   const [difficulty, setDifficulty] = useState("normal");
 
-  const [playerData, setPlayerData] = useState(
+  const [storedOfflinePlayer] = useState(
     () => loadUserSignIn()[0] ?? null
   );
+  const [playerData, setPlayerData] = useState(null);
   const [connectionStatus, setConnectionStatus] =
     useState("checking");
 
@@ -59,7 +62,7 @@ function App() {
 
       setConnectionStatus(result.status);
 
-      if (result.player) {
+      if (result.player && result.status !== "offline") {
         saveUserSignIn(result.player);
         setPlayerData(result.player);
       }
@@ -78,7 +81,7 @@ function App() {
     syncGameData().then((result) => {
       setConnectionStatus(result.status);
 
-      if (result.player) {
+      if (result.player && result.status !== "offline") {
         saveUserSignIn(result.player);
         setPlayerData(result.player);
       }
@@ -88,6 +91,12 @@ function App() {
   function handleSignIn(player) {
     saveUserSignIn(player);
     setPlayerData(player);
+    navigate("/");
+  }
+
+  function handleContinueOffline() {
+    setPlayerData(storedOfflinePlayer);
+    navigate("/");
   }
 
   function handleSwitchAccount() {
@@ -140,6 +149,8 @@ function App() {
         key={connectionStatus}
         onSignIn={handleSignIn}
         offlineMode={connectionStatus === "offline"}
+        storedOfflinePlayer={storedOfflinePlayer}
+        onContinueOffline={handleContinueOffline}
       />
     );
   }
