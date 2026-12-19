@@ -68,7 +68,19 @@ function isNetworkError(error) {
 
 async function requestJson(url, options) {
   const response = await fetch(url, options);
-  const body = await response.json();
+  let body;
+
+  try {
+    body = await response.json();
+  } catch (error) {
+    if (!response.ok) {
+      throw new TypeError("Failed to fetch", {
+        cause: error,
+      });
+    }
+
+    throw error;
+  }
 
   if (!response.ok) {
     throw new Error(
