@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { createPlayer, signInPlayer } from "../api";
 
-function GameSignIn({ onSignIn, offlineMode }) {
+function GameSignIn({
+    onSignIn,
+    offlineMode,
+    storedOfflinePlayer,
+    onContinueOffline,
+}) {
     const [isCreatingAccount, setIsCreatingAccount] =
         useState(offlineMode);
     const [username, setUsername] = useState("");
@@ -55,6 +60,15 @@ function GameSignIn({ onSignIn, offlineMode }) {
             </form>
 
             {error && <p role="alert">{error}</p>}
+
+            {offlineMode && storedOfflinePlayer && (
+                <button
+                    type="button"
+                    onClick={onContinueOffline}
+                >
+                    Continue Offline as {storedOfflinePlayer.username}
+                </button>
+            )}
 
             <button
                 type="button"
